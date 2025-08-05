@@ -1,0 +1,5 @@
+# Ignorar la carpeta de la base de datos de vectores Chroma
+chroma_db/
+
+# Ignorar el enunciado de la entrega final
+Enunciado Entrega Final.pdf

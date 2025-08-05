@@ -1,0 +1,35 @@
+Informe Final — Agente RAG sobre Guía Turística de Tenerife
+
+En este proyecto se ha desarrollado un agente turístico usando un RAG que responde sobre preguntas de Tenerife, añadiendo información externa y a tiempo real de la predicción del tiempo.
+
+Arquitectura y tecnologías utilizadas
+
+- Base de conocimiento (base del RAG): Una guía turística sobre Tenerife.
+- Librerías usadas: Principalmente la librería LangChain para fragmentar el texto, generar embeddings con HuggingFaceEmbeddings y guardarlos en Vector Stores con Chroma.
+- LLM: Gemini 2.0 Flash de Google (vía API gratuita), como motor generativo del agente.
+- Herramienta de predicción del tiempo: Creamos una tool personalizada que primero geolocaliza la ciudad usando una API gratuita, y luego con las coordenadas consulta otra API para obtener la predicción meteorológica.
+- Diálogo multiturno: El agente mantiene una conversación hasta un máximo de 3 turnos, usando memoria de contexto para recordar preguntas y respuestas previas.
+- Integración final: Combinamos todo con el uso de un agente de LangChain que maneja: Recuperación RAG, Generación con LLM, Memoria conversacional, Ejecución de herramientas (function calling)
+
+Funcionalidades
+
+- El agente responde a preguntas turísticas sobre Tenerife gracias al sistema RAG.
+- Puede responder sobre el tiempo actual o futuro en cualquier lugar de Tenerife (usando la tool que hemos creado que usa APIs externas).
+- Soporta diálogo multiturno limitando a tres turnos, manteniendo la coherencia entre turnos.
+
+Limitaciones encontradas
+
+- Interpretación de fechas: La tool meteorológica no interpreta correctamente fechas relativas como "mañana". Se requiere especificar las fechas concretas.
+- LLM limitado: Al usar la versión gratuita de Gemini Flash, las respuestas son menos detalladas y tiene dificultades con prompts ambiguos. Además no hay acceso a un dashboard de logs o análisis.
+- Persistencia del historial: Aunque el agente tiene memoria de 3 turnos, no guarda el historial entre sesiones, lo que limita si se quieren conversaciones más largas.
+- Cobertura temática: La base de conocimiento está limitada a la guía turística estática por lo que no actualiza con nuevos cambios en la ciudad.
+- Limitación de tokens y gestión de contexto: Si ampliamos los turnos, puede superarse el límite de tokens, afectando la precisión del modelo.
+
+Mejoras futuras
+
+- Mejorar comprensión temporal: usar una capa de procesamiento que entienda y/o transforme las expresiones como "mañana" o "el próximo sábado" a fechas específicas.
+- Actualizar y enriquecer la base del RAG: para tener información más actualizada tener alguna tool que nos permita acceder a últimas notícias de Tenerife o novedades.
+- Uso de un LLM más avanzado: Cambiar a modelos más potentes (como Gemini Pro o OpenAI GPT-4) para mejorar la comprensión, capacidades de razonamiento, dashboard con logs y métricas.
+- Persistencia extendida: almacenamiento de sesiones para que el agente recuerde conversaciones entre días.
+- Interfaces visuales: usar una interfaz web o móvil que soporte gráficos, mapas, imágenes entre otros.
+- Mejor logging y trazabilidad: Incluir más métricas por conversación (tokens usados, latencia, herramientas invocadas).

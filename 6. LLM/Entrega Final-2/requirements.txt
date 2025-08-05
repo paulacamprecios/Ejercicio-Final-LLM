@@ -1,0 +1,13 @@
+python-dotenv
+os
+langchain_community
+langchain
+unstructured
+pypdf
+sentence-transformers
+langchain-google-genai
+chromadb
+requests
+logging
+pydantic
+matplotlib
